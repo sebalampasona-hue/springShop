@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <!-- compatibilità dispositivi mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpringShop - Catalogo Prodotti</title>
+    <link rel="stylesheet" href="css/style.css"> <!--css esterno-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!--includo jquery-->
+</head>
+<body>
+<header id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html">
+                <h1>SpringShop</h1>
+            </a>
+        </div>
+        <div class="titolo">
+            <p>Il tuo negozio online</p>
+        </div>
+        <div class="linkCarrello">
+            <a href="carrello.html" id="linkCarrello">
+                <!-- icona-wrapper: fondamentale per il posizionamento del badge. Nel CSS ha "position: relative", che crea un punto di riferimento per il badge -->
+                <div class="icona-wrapper">
+                    <img src="images/carrello.png" alt="Carrello" class="icona-carrello">
+                    <span id="countArticoli" class="badge-carrello">0</span> <!--class="badge-carrello": classe CSS per lo stile del cerchietto-->
+                </div>
+                <span class="testo-carrello">Carrello</span>
+            </a>
+        </div>
+    </div>
+</header>
+<section id="controlliCatalogo">
+
+    <!--Uso di <div> invece di <br> / div: usato per indicare un contenitore generico a cui assegno un'etichetta-->
+    <div class="controllo">
+        <label for="categoriaProdotto">Scegli una categoria:</label>
+        <select id="categoriaProdotto">
+            <option value="">---Seleziona una categoria---</option>
+            <option value="all">Tutte le categorie</option>
+            <option value="elettronica">Elettronica</option>
+            <option value="abbigliamento">Abbigliamento</option>
+            <option value="libri">Libri</option>
+        </select>
+    </div>
+
+    <div class="controllo">
+        <label for="cercaProdotto">Cerca Prodotti:</label>
+        <input type="text" id="cercaProdotto" placeholder="Cerca per nome, marca o descrizione..." disabled>
+    </div>
+
+    <div class="controllo">
+        <label for="ordinaProdotto">Seleziona ordinamento:</label>
+        <select id="ordinaProdotto" disabled>
+            <option value="">---Nessun ordinamento---</option>
+            <option value="prezzoCrescente">Prezzo Crescente</option>
+            <option value="prezzoDecrescente">Prezzo Decrescente</option>
+            <option value="nomeCrescente">Nome (A-Z)</option>
+            <option value="nomeDecrescente">Nome (Z-A)</option>
+        </select>
+    </div>
+
+</section>
+
+<!-- Area destinata alla visualizzazione dei prodotti -->
+<main id="grigliaProdotti">
+    <p id="messaggioIniziale">Seleziona una categoria per visualizzare i prodotti.</p>
+</main>
+
+<!-- modale per i dettagli del prodotto. Struttura: due contenitori annidati .
+Nascosta di default tramite CSS e popolata dinamicamente da jQuery -->
+<div id="modaleDettaglioProdotto" class="modale">
+    <div class="modale-contenuto">
+        <button id="modale-chiudi" class="modale-chiudi">&times;</button>
+        <img id="modale-immagine" src="" alt="Immagine prodotto">
+        <h2 id="modale-nome"></h2>
+        <p><strong>Marca:</strong> <span id="modale-marca"></span></p>
+        <p><strong>Prezzo:</strong> <span id="modale-prezzo"></span></p>
+        <p><strong>Disponibilità:</strong> <span id="modale-disponibilita"></span></p>
+        <p><strong>Descrizione:</strong> <span id="modale-descrizione"></span></p>
+    </div>
+</div>
+
+<!-- 5. Collegamento al file JavaScript esterno (Punto 5.3) -->
+<script src="js/prodotti.js"></script>
+</body>
+</html>

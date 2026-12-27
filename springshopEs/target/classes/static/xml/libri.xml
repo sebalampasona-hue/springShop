@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="libri" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="prodotti.xsd">
+<prodotto>
+        <id>101</id>
+        <nome>Introduzione a Java</nome>
+        <descrizione>Guida completa per imparare la programmazione Java da zero.</descrizione>
+        <prezzo>39.90</prezzo>
+        <marca>EdizioniTech</marca>
+        <immagine>immagini/libro-java.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>102</id>
+        <nome>Storia dell'Informatica</nome>
+        <descrizione>Dalle origini dei calcolatori all'era moderna.</descrizione>
+        <prezzo>29.50</prezzo>
+        <marca>LibriStorici</marca>
+        <immagine>immagini/libro-storia.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>103</id>
+        <nome>Algoritmi e Strutture Dati</nome>
+        <descrizione>Manuale universitario per lo studio degli algoritmi.</descrizione>
+        <prezzo>45.00</prezzo>
+        <marca>EdizioniTech</marca>
+        <immagine>immagini/libro-algoritmi.jpg</immagine>
+        <disponibilita>Non disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>104</id>
+        <nome>Web Design Moderno</nome>
+        <descrizione>Principi di design per siti web responsive e accessibili.</descrizione>
+        <prezzo>34.99</prezzo>
+        <marca>DesignPress</marca>
+        <immagine>immagini/libro-web.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>105</id>
+        <nome>Python per Data Science</nome>
+        <descrizione>Analisi dei dati e machine learning con Python.</descrizione>
+        <prezzo>42.00</prezzo>
+        <marca>DataBooks</marca>
+        <immagine>immagini/libro-python.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+</prodotti>

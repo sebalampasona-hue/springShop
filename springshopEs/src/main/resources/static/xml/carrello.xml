@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrello xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="carrello.xsd">
+    <elemento>
+        <idProdotto>1</idProdotto>
+        <nome>Smartphone Example</nome>
+        <prezzoUnitario>499.99</prezzoUnitario>
+        <quantita>1</quantita>
+        <immagine>images/smartphone.jpg</immagine>
+    </elemento>
+    <elemento>
+        <idProdotto>2</idProdotto>
+        <nome>Cuffie wireless</nome>
+        <prezzoUnitario>89.90</prezzoUnitario>
+        <quantita>2</quantita>
+        <immagine>images/cuffie1.jpg</immagine>
+    </elemento>
+</carrello>

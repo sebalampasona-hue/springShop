@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="elettronica" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="prodotti.xsd">
+    <prodotto>
+        <id>1</id>
+        <nome>Smartphone Example</nome>
+        <descrizione>Smartphone con display ad alta risoluzione e fotocamera avanzata.</descrizione>
+        <prezzo>499.99</prezzo>
+        <marca>ExampleTech</marca>
+        <immagine>immagini/smartphone.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>2</id>
+        <nome>Cuffie wireless</nome>
+        <descrizione>Cuffie Bluetooth con cancellazione del rumore.</descrizione>
+        <prezzo>89.90</prezzo>
+        <marca>SoundExample</marca>
+        <immagine>immagini/cuffie.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>3</id>
+        <nome>Laptop Pro</nome>
+        <descrizione>Computer portatile leggero e potente per professionisti.</descrizione>
+        <prezzo>1299.00</prezzo>
+        <marca>TechBrand</marca>
+        <immagine>immagini/laptop.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>4</id>
+        <nome>Tablet 10 pollici</nome>
+        <descrizione>Tablet ideale per lettura e navigazione web.</descrizione>
+        <prezzo>249.50</prezzo>
+        <marca>ExampleTech</marca>
+        <immagine>immagini/tablet.jpg</immagine>
+        <disponibilita>Non disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>5</id>
+        <nome>Smartwatch Sport</nome>
+        <descrizione>Orologio intelligente con GPS e monitor cardiaco.</descrizione>
+        <prezzo>199.99</prezzo>
+        <marca>FitExample</marca>
+        <immagine>immagini/smartwatch.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+</prodotti>

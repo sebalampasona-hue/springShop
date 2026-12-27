@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="abbigliamento" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="prodotti.xsd">
+<prodotto>
+        <id>201</id>
+        <nome>T-shirt Basic</nome>
+        <descrizione>Maglietta in cotone 100% disponibile in vari colori.</descrizione>
+        <prezzo>19.99</prezzo>
+        <marca>FashionBrand</marca>
+        <immagine>immagini/tshirt.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>202</id>
+        <nome>Jeans Slim Fit</nome>
+        <descrizione>Pantaloni jeans dal taglio moderno e confortevole.</descrizione>
+        <prezzo>59.90</prezzo>
+        <marca>DenimCo</marca>
+        <immagine>immagini/jeans.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>203</id>
+        <nome>Giacca Invernale</nome>
+        <descrizione>Giacca imbottita impermeabile per la stagione fredda.</descrizione>
+        <prezzo>129.00</prezzo>
+        <marca>WinterWear</marca>
+        <immagine>immagini/giacca.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>204</id>
+        <nome>Sneakers Urban</nome>
+        <descrizione>Scarpe sportive eleganti per l'uso quotidiano.</descrizione>
+        <prezzo>79.50</prezzo>
+        <marca>ShoeStyle</marca>
+        <immagine>immagini/sneakers.jpg</immagine>
+        <disponibilita>Non disponibile</disponibilita>
+    </prodotto>
+    <prodotto>
+        <id>205</id>
+        <nome>Cappello di Lana</nome>
+        <descrizione>Cappello caldo e morbido per l'inverno.</descrizione>
+        <prezzo>15.00</prezzo>
+        <marca>AccessoriTop</marca>
+        <immagine>immagini/cappello.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+</prodotti>

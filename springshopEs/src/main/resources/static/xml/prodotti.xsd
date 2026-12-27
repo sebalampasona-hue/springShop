@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Definisce che l'elemento principale del tuo file XML DEVE chiamarsi <prodotti>-->
+    <xs:element name="prodotti">
+        <!-- utilizzo complexType perchè l'elemento non contiene solo testo semplice,
+         ma contiene ALTRI elementi o attributi al suo interno altrimenti avrei usato simpleText-->
+        <xs:complexType>
+            <!-- definiscono l'ordine degli elementi dentro xml-->
+            <xs:sequence>
+                <!--unbounded: utile affinchè il tag prodotto possa apparire più volte dentro XML
+                in quanto di default può apparire una sola volta-->
+                <xs:element name="prodotto" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="id" type="xs:integer"/>
+                            <xs:element name="nome" type="xs:string"/>
+                            <xs:element name="descrizione" type="xs:string"/>
+                            <xs:element name="prezzo" type="xs:decimal"/>
+                            <xs:element name="marca" type="xs:string"/>
+                            <xs:element name="immagine" type="xs:string"/>
+                            <xs:element name="disponibilita" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <!-- Attributo obbligatorio per la categoria .
+            Il tag <prodotti> DEVE avere un attributo chiamato categoria di tipo testo-->
+            <xs:attribute name="categoria" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

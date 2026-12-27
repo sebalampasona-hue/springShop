@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <!-- compatibilità dispositivi mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpringShop - Il tuo Carrello</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<header id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html">
+                <h1>SpringShop</h1>
+            </a>
+        </div>
+        <div class="titolo">
+            <p>Il tuo Carrello</p>
+        </div>
+        <div class="linkCatalogo">
+            <a href="index.html" id="linkCatalogo">← Torna al catalogo</a>
+        </div>
+    </div>
+</header>
+<main id="contenuto-carrello" class="container-carrello">
+    <h2>Prodotti nel carrello</h2>
+    <table id = "tabellaCarrello">
+        <thead>
+            <tr>
+                <th>Immagine</th>
+                <th>Descrizione prodotto</th>
+                <th>Prezzo unitario</th>
+                <th>Quantità</th>
+                <th>Totale parziale</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+        <!-- tbody serve a raggruppare le righe che contengono i dati ed è utile affinche jquery cancelli
+        soltanto il messaggio che indica che il carrello è vuoto altrimenti si potrebbero cancellare anche
+        l'intestazione della tabella-->
+        <tbody id="oggettiCarello">
+        <tr id="carelloEmpty">
+            <td colspan="6" style="text-align: center; padding: 20px; color: #7f8c8d;">Il carrello è vuoto.
+                <a href="index.html">Torna allo shopping!</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <!--sectione server raggruppare contenuti logicamente correlati a differenza di div usato per contenuti
+    generici-->
+    <section class="riepilogoCarrello">
+        <div class="totale">
+            <h3>Totale Ordine: <span id="totaleEuro">€ 0.00</span></h3>
+        </div>
+        <button id="buttonProcedi" class="buttonCheckout">Procedi all'ordine</button>
+    </section>
+</main>
+<!-- "call" a script JavaScript per la pagina carrello -->
+<script src="js/carrello.js"></script>
+</body>
+</html>

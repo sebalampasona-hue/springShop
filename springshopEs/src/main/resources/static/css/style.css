@@ -1,0 +1,521 @@
+/* RESET E STILI GENERALI*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* setta background senza sfondo */
+/*body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: whitesmoke;
+    color: #333;
+    line-height: 1.6;
+}*/
+
+/* setta background con sfondo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: whitesmoke;              /* colore di riserva se l'immagine non si carica */
+    background-image: url("../images/home.jpg");
+    background-size: cover;                    /* riempie tutta la pagina senza deformarsi */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;              /* lo sfondo resta fermo mentre scorri */
+    color: #333;
+    line-height: 1.6;
+}
+
+/*------INDEX-------*/
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo a:hover h1 {
+    opacity: 0.8;
+}
+
+/* (HEADER)*/
+#header {
+    background-color: black;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.titolo p {
+    font-size: 1rem;
+    color: #ecf0f1;
+}
+
+.linkCarrello a {
+    color: white;    /* Colore della scritta "CARRELLO" */
+    text-decoration: none; /* Toglie la sottolineatura blu di default dei link */
+    font-weight: bold;/* Rende il testo in grassetto */
+    font-size: 1.1rem;/* Dimensione del testo*/
+    display: inline-flex; /* Permettere di mantenere il link in linea con il resto del testo dell'header. In assenza è un po più in basso*/
+    align-items: center; /*allinea scritta "Carrello" e icona*/
+    gap: 10px; /*separa icona carrello e scritta Carrello*/
+    padding: 0.5rem 1rem;
+    border: 2px solid transparent; /* settiamo un bordo di 2px trasparente fin dall'inizio e cosi poi con hover diventa bianco*/
+    border-radius: 5px;
+    transition: all 0.3s ease; /* fa apparire i bordi lentamente*/
+}
+/* effetto quando passi sopra con il mouse*/
+.linkCarrello a:hover {
+    border-color: white;
+}
+/* style per icona carrello*/
+.icona-wrapper {
+    position: relative; /* l'icona diventa il punto di riferimento per il badge. Così facendo il badge si riesce a orientare*/
+    display: inline-block;
+}
+
+.icona-carrello {
+    width: 32px; /*larghezza icona*/
+    height: 32px;/*altezza icona*/
+    object-fit: contain; /*"contain" = l'immagine si adatta senza deformarsi (mantiene le proporzioni).*/
+    /*
+       - brightness(0): rende l'immagine completamente
+       - invert(1): inverte i colori, il nero diventa bianco
+       Mi serve perchè la mia icona png è nera
+    */
+    filter: brightness(0) invert(1);
+}
+
+.badge-carrello {
+    position: absolute; /* il pallino del numerino si posizione rispetto a chi è position:relative*/
+    top: -8px; /* 8 pixel sopra il bordo superiore del wrapper */
+    right: -8px; /*8 pixel a destra del bordo destro del wrapper */
+    background-color: white;
+    color: black;
+    font-size: 0.75rem;
+    font-weight: bold;
+    min-width: 18px; /* usato al posto di width cosi se il numero diventa 99-1000 il box si allarga a forma di pillola*/
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px; /* si pone metà dell'altezza per cerchio perfetto*/
+    display: flex; /* centro il numero dentro alla pillolina*/
+    align-items: center;/* Centra il numero verticalmente */
+    justify-content: center;/* Centra il numero orizzontalmente */
+    border: 2px solid #2c3e50; /* bordino del cerchietto badge */
+}
+
+.testo-carrello {
+    font-size: 1rem;
+}
+
+#controlliCatalogo{
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Spazio di 20px tra un blocco e l'altro */
+    /* Stile del contenitore bianco */
+    background-color: white;
+    padding: 20px;
+    margin: 30px auto; /* 30px sopra/sotto, auto per centrarlo orizzontalmente */
+    max-width: 1000px; /* Non si allarga troppo su schermi giganti */
+    border-radius: 10px; /* Angoli arrotondati */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Ombra leggera per staccarlo dallo sfondo */
+
+}
+.controllo {
+    display: flex;/* i form sono inline*/
+    flex-direction: column; /* etichetta sopra il form*/
+    gap: 5px;/* Spazio di 5px tra la label e il suo input */
+    width: 500px;/* Larghezza fissa per avere tutti e 3 form della stessa dimensione */
+}
+
+/* Stile per le etichette dei form */
+.controllo label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+/* style per i form*/
+.controllo input,
+.controllo select {
+    padding: 10px; /* Spaziatura interna per non avere il testo incollato ai bordi */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* si apre lentamente quando clicchi*/
+}
+
+/* Effetto quando l'utente clicca dentro il campo (FOCUS) */
+.controllo input:focus,
+.controllo select:focus {
+    outline: none; /* Toglie il bordo blu di default del browser */
+    border-color: #3498db; /* Bordo azzurro */
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5); /* Alone azzurro luminoso */
+}
+
+/* Stile specifico per quando il campo è disabilitato (la ricerca all'inizio) */
+.controllo input:disabled,
+.controllo select:disabled {
+    background-color: #f0f0f0; /* Sfondo grigio chiaro */
+    color: #999; /* Testo grigio */
+    cursor: not-allowed;
+}
+
+/* 6. GRIGLIA DEI PRODOTTI*/
+#grigliaProdotti {
+    display: grid; /* più moderno e utile per la creazione di griglie. Calcola in automatico quante griglie ci entrano*/
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;/* Spazio tra le schede */
+    max-width: 1200px;/* Margine per staccarla dai controlli e centrarla */
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+/* Messaggio iniziale quando non ci sono prodotti */
+#messaggioIniziale {
+    grid-column: 1 / -1; /* Occupa tutta la larghezza della griglia */
+    text-align: center;
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    padding: 50px 0;
+}
+
+/* i dati con scheda- .... sono utili per la parte di html creata tramite js. Per ogni prodotto il js crea
+la parte di html per il prodotto*/
+.scheda-prodotto {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effetto hover sulla scheda: si solleva leggermente */
+.scheda-prodotto:hover {
+    transform: translateY(-5px); /* Si sposta di 5px verso l'alto */
+    box-shadow: 0 10px 15px rgba(0,0,0,0.15); /* L'ombra diventa più marcata */
+}
+
+.scheda-prodotto img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;        /* mostra l'immagine intera, senza tagliarla */
+    background-color: white;
+    padding: 10px;
+}
+
+/*INFORMAZIONI E BUTTON DENTRO LA SCHEDA   */
+.scheda-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scheda-info h3 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.scheda-info .marca {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.scheda-info .descrizione {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.scheda-info .prezzo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #27ae60; /* Verde per il prezzo */
+    margin: 10px 0;
+}
+
+/* Stile base per i bottoni della scheda */
+.scheda-info button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Bottone a tutta larghezza */
+}
+
+/* Bottone "Visualizza dettagli"  */
+.btn-dettagli {
+    background-color: #3498db;
+    color: white;
+}
+.btn-dettagli:hover { background-color: #2980b9; }
+
+/* Spinge i due pulsanti in fondo alla scheda, così sono allineati tra le schede */
+.scheda-info .btn-dettagli {
+    margin-top: auto;
+}
+
+/* Bottone "Aggiungi al carrello" (Arancione/Verde) */
+.btn-carrello {
+    background-color: #f39c12;
+    color: white;
+}
+.btn-carrello:hover { background-color: #e67e22; }
+
+/* FINESTRA MODALE (Nascosta di default)    */
+.modale {
+    display: none;/* nasconde la modale all'avvio */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Quando JavaScript aggiunge la classe "attivo", la mostra */
+.modale.attivo {
+    display: flex;
+}
+
+/* Contenuto interno della modale (box bianco) */
+.modale-contenuto {
+    background: white;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Pulsante X di chiusura */
+.modale-chiudi {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+}
+
+.modale-chiudi:hover {
+    color: #e74c3c;
+}
+
+/* Immagine dentro la modale */
+#modale-immagine {
+    width: 100%;
+    height: 250px;              /* altezza fissa: il box resta uguale per tutti i prodotti */
+    object-fit: contain;        /* mostra l'immagine intera, senza tagliarla */
+    background-color: white;    /* se l'immagine non riempie il box, i bordi restano bianchi */
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Titolo del prodotto nella modale */
+#modale-nome {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Paragrafi nella modale */
+.modale-contenuto p {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.modale-contenuto strong {
+    color: #2c3e50;
+}
+
+#modale-prezzo {
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+/*------FINE INDEX-------*/
+
+.linkCatalogo a {
+    color: white;    /* Colore della scritta  */
+    text-decoration: none; /* Toglie la sottolineatura blu di default dei link */
+    font-weight: bold;/* Rende il testo in grassetto */
+    font-size: 1.1rem;/* Dimensione del testo*/
+    display: inline-flex; /* Permettere di mantenere il link in linea con il resto del testo dell'header. In assenza è un po più in basso*/
+    padding: 0.5rem 1rem;
+    border: 2px solid transparent; /* settiamo un bordo di 2px trasparente fin dall'inizio e cosi poi con hover diventa bianco*/
+    border-radius: 5px;
+    transition: all 0.3s ease; /* fa apparire i bordi lentamente*/
+}
+/* effetto quando passi sopra con il mouse*/
+.linkCatalogo a:hover {
+    border-color: white;
+}
+/* Contenitore principale del carrello */
+.container-carrello {
+    max-width: 1000px; /* Non si allarga troppo su schermi giganti */
+    margin: 40px auto; /* 40px sopra/sotto, centrato orizzontalmente */
+    padding: 0 20px;   /* Un po' di spazio ai lati su cellulare */
+}
+/*  TABELLA DEI PRODOTTI                     */
+#tabellaCarrello {
+    width: 100%; /* Occupa tutta la larghezza disponibile */
+    /* Unisce i bordi delle celle in un'unica linea sottile. Senza questo, le celle avrebbero bordi doppi. */
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px; /* Angoli arrotondati */
+    overflow: hidden; /* Necessario per far funzionare il border-radius sulla tabella */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Ombra leggera */
+    margin-bottom: 30px;
+}
+
+/* Intestazioni della tabella (th) */
+#tabellaCarrello th {
+    background-color: black;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Celle della tabella (td) */
+#tabellaCarrello td {
+    padding: 15px;
+    border-bottom: 1px solid #eee; /* Linea di separazione grigio chiaro tra le righe */
+    color: #333;
+    vertical-align: middle; /* Allinea il contenuto al centro verticalmente */
+}
+
+/* Immagini dei prodotti dentro la tabella */
+#tabellaCarrello img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* SEZIONE RIEPILOGO */
+.riepilogoCarrello {
+    /* FLEX: Mette il totale a sinistra e il bottone a destra */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Stile del testo "Totale Ordine:" */
+.totale h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #2c3e50;
+}
+
+#totaleEuro {
+    color: black;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Bottone "Procedi all'ordine" */
+.buttonCheckout {
+    background-color: black;
+    color: white;
+    border: none; /* Niente bordo */
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer; /* manina */
+    transition: background-color 0.3s ease;
+}
+
+/* Effetto hover sul bottone */
+.buttonCheckout:hover {
+    background-color: black;
+}
+
+#carelloEmpty a {
+    text-decoration: none; /* Rimuove la sottolineatura */
+    color: #3498db;        /* (Opzionale) Cambia il colore da blu standard ad azzurro */
+    font-weight: bold;     /* (Opzionale) Lo rende in grassetto per farlo risaltare */
+}
+
+/* Effetto  quando ci passi sopra col mouse */
+#carelloEmpty a:hover {
+    text-decoration: underline;
+}
+
+
+/* Disponibilità nella scheda */
+.scheda-info .disponibile { color: #27ae60; font-weight: bold; font-size: 0.9rem; }
+.scheda-info .non-disponibile { color: #e74c3c; font-weight: bold; font-size: 0.9rem; }
+
+/* Controlli quantità nel carrello */
+.btn-piu, .btn-meno {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-piu:hover, .btn-meno:hover { background-color: #eee; }
+
+.input-quantita {
+    width: 55px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Pulsante rimuovi */
+.btn-rimuovi {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-rimuovi:hover { background-color: #c0392b; }
