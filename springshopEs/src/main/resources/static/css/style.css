@@ -519,3 +519,59 @@ la parte di html per il prodotto*/
     transition: background-color 0.3s ease;
 }
 .btn-rimuovi:hover { background-color: #c0392b; }
+
+/*------SECONDO RILASCIO-------*/
+
+/* Pulsanti disattivati (prodotto non disponibile, carrello vuoto, richiesta in corso) */
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Messaggio temporaneo in basso, al posto degli alert */
+#messaggio {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    padding: 14px 24px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 1100;
+}
+#messaggio.visibile { display: block; }
+#messaggio.ok { background-color: #1e8449; }
+#messaggio.errore { background-color: #c0392b; }
+
+.errore-catalogo {
+    grid-column: 1 / -1;
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+}
+
+/* Pagine ordini e conferma */
+#listaOrdini > p, .ordine, .conferma {
+    background-color: white;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.conferma { text-align: center; }
+.conferma p { margin-top: 15px; }
+.ordine-testata, .ordine-prodotto { display: flex; align-items: center; gap: 20px; }
+.ordine-testata > div, .ordine-testo { flex: 1; }
+.ordine-dettagli { margin-top: 15px; }
+.ordine-prodotto { padding: 15px 0; border-top: 1px solid #eee; }
+.ordine-prodotto img { width: 80px; height: 80px; object-fit: contain; }
+.btn-ordine, .btn-riacquista {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-ordine { background-color: black; color: white; }

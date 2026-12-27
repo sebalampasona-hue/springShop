@@ -5,8 +5,8 @@
     <xs:element name="carrello">
         <xs:complexType>
             <xs:sequence>
-                <!-- L'elemento "elemento" può ripetersi infinite volte -->
-                <xs:element name="elemento" maxOccurs="unbounded">
+                <!-- L'elemento "elemento" può ripetersi infinite volte, o mancare se il carrello è vuoto -->
+                <xs:element name="elemento" minOccurs="0" maxOccurs="unbounded">
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element name="idProdotto" type="xs:integer"/>

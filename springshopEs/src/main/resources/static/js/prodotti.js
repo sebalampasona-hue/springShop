@@ -1,7 +1,7 @@
 $(document).ready(function() {
 
     var prodotti = null;
-    aggiornaBadgeCarrello();
+    caricaBadge();
     $('#categoriaProdotto').on('change', function() {
 
         var categoria = $(this).val();
@@ -18,36 +18,20 @@ $(document).ready(function() {
             return;
         }
 
-        if (categoria === 'all') {
+        // L'archivio restituisce un insieme casuale di prodotti ("all" = tutte le categorie)
+        $.get(ARCHIVIO_URL, { categoria: categoria, limite: categoria === 'all' ? 10 : 4 }, function(xml) {
 
-            // TUTTE LE CATEGORIE
-            $.when(
-                $.ajax({ url: 'xml/elettronica.xml', dataType: 'xml' }),
-                $.ajax({ url: 'xml/abbigliamento.xml', dataType: 'xml' }),
-                $.ajax({ url: 'xml/libri.xml', dataType: 'xml' })
-            ).done(function(elettronica, abbigliamento, libri) {
-
-                var tutti = estraiProdotti(elettronica[0])
-                    .concat(estraiProdotti(abbigliamento[0]))
-                    .concat(estraiProdotti(libri[0]));
-
-                caricaCatalogo(tutti);
-
-            }).fail(function() {
-                $('#grigliaProdotti').html('<p>Errore nel caricamento dei prodotti.</p>');
-            });
-
-        } else {
-
-            // SINGOLA CATEGORIA: una richiesta AJAX sul suo file XML
-            $.get('xml/' + categoria + '.xml', function(xml) {
-
+            // Ignora la risposta se nel frattempo e' stata scelta un'altra categoria
+            if ($('#categoriaProdotto').val() === categoria) {
                 caricaCatalogo(estraiProdotti(xml));
+            }
 
-            }, 'xml').fail(function() {
-                $('#grigliaProdotti').html('<p>Errore nel caricamento dei prodotti.</p>');
-            });
-        }
+        }, 'xml').fail(function(xhr) {
+            if ($('#categoriaProdotto').val() !== categoria) return;
+            prodotti = null;
+            $('#cercaProdotto, #ordinaProdotto').prop('disabled', true);
+            $('#grigliaProdotti').html('<p class="errore-catalogo">Impossibile caricare i prodotti. ' + esc(testoErrore(xhr)) + '</p>');
+        });
 
     });
 
@@ -115,7 +99,7 @@ $(document).ready(function() {
         var prodotto = trovaProdotto(id);
 
         if (prodotto) {
-            aggiungiAlCarrello(prodotto);
+            aggiungiAlCarrello(prodotto.id, prodotto.nome, $(this));
         }
 
     });
@@ -145,27 +129,27 @@ function mostraProdotti(listaProdotti) {
             var prodotto = listaProdotti[i];
             var classeDisp = prodotto.disponibilita === 'Disponibile' ? 'disponibile' : 'non-disponibile';
             var scheda = ` 
-                <div class="scheda-prodotto" data-id="${prodotto.id}">
+                <div class="scheda-prodotto" data-id="${esc(prodotto.id)}">
             
-                    <img src="${prodotto.immagine}"
-                         alt="${prodotto.nome}">
+                    <img src="${esc(prodotto.immagine)}"
+                         alt="${esc(prodotto.nome)}">
             
                     <div class="scheda-info">
             
-                        <h3>${prodotto.nome}</h3>
+                        <h3>${esc(prodotto.nome)}</h3>
             
-                        <p class="marca">${prodotto.marca}</p>
+                        <p class="marca">${esc(prodotto.marca)}</p>
             
-                        <p class="descrizione">${prodotto.descrizione}</p>
+                        <p class="descrizione">${esc(prodotto.descrizione)}</p>
             
                         <p class="prezzo">
                             € ${prodotto.prezzo.toFixed(2)}
                         </p>
             
-                        <p class="${classeDisp}">${prodotto.disponibilita}</p>
+                        <p class="${classeDisp}">${esc(prodotto.disponibilita)}</p>
             
                         <button class="btn-dettagli">Visualizza dettagli</button>
-                        <button class="btn-carrello">Aggiungi al carrello</button>
+                        <button class="btn-carrello" ${classeDisp === 'disponibile' ? '' : 'disabled'}>Aggiungi al carrello</button>
             
                     </div>
             
@@ -214,29 +198,6 @@ function apriModale(prodotto) {
 
 function chiudiModale() {
     $('#modaleDettaglioProdotto').removeClass('attivo');
-}
-
-// pop che simula ajax
-function aggiungiAlCarrello(prodotto) {
-    alert('Prodotto aggiunto al carrello: ' + prodotto.nome + ' (id: ' + prodotto.id + ')');
-}
-
-// Legge carrello.xml
-function aggiornaBadgeCarrello() {
-
-    $.get('xml/carrello.xml', function(xml) {
-
-        var totaleArticoli = 0;
-
-        $(xml).find('elemento').each(function() {
-            totaleArticoli += parseInt($(this).find('quantita').text(), 10);
-        });
-
-        $('#countArticoli').text(totaleArticoli);
-
-    }).fail(function() {
-        $('#countArticoli').text('0');
-    });
 }
 
 // Legge un documento XML e restituisce l'array di oggetti prodotto

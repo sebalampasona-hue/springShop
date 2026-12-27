@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpringShop - I miei ordini</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<header id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html">
+                <h1>SpringShop</h1>
+            </a>
+        </div>
+        <div class="titolo">
+            <p>I miei ordini</p>
+        </div>
+        <div class="linkCatalogo">
+            <a href="index.html">← Torna al catalogo</a>
+        </div>
+        <div class="linkCarrello">
+            <a href="carrello.html" id="linkCarrello">
+                <!-- icona-wrapper: fondamentale per il posizionamento del badge. Nel CSS ha "position: relative", che crea un punto di riferimento per il badge -->
+                <div class="icona-wrapper">
+                    <img src="images/carrello.png" alt="Carrello" class="icona-carrello">
+                    <span id="countArticoli" class="badge-carrello">0</span> <!--class="badge-carrello": classe CSS per lo stile del cerchietto-->
+                </div>
+                <span class="testo-carrello">Carrello</span>
+            </a>
+        </div>
+    </div>
+</header>
+<main class="container-carrello">
+    <div id="listaOrdini"><p>Caricamento degli ordini...</p></div>
+</main>
+<script src="js/comune.js"></script>
+<script src="js/ordini.js"></script>
+</body>
+</html>

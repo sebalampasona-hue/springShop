@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Dettaglio di un ordine: come il carrello, con in più marca, descrizione e i dati dell'ordine -->
+    <xs:element name="ordine">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="elemento" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="idProdotto" type="xs:integer"/>
+                            <xs:element name="nome" type="xs:string"/>
+                            <xs:element name="prezzoUnitario" type="xs:decimal"/>
+                            <xs:element name="quantita" type="xs:integer"/>
+                            <xs:element name="immagine" type="xs:string"/>
+                            <xs:element name="marca" type="xs:string"/>
+                            <xs:element name="descrizione" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:integer" use="required"/>
+            <xs:attribute name="data" type="xs:dateTime" use="required"/>
+            <xs:attribute name="totale" type="xs:decimal" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

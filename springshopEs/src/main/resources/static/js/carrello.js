@@ -2,39 +2,31 @@ $(document).ready(function() {
 
     var carrello = [];
 
-    $.get('xml/carrello.xml', function(xml) {
-
-        $(xml).find('elemento').each(function() {
-
-            //Leggo ogni campo
-            var idProdotto = $(this).find('idProdotto').text();
-            var nomeProdotto = $(this).find('nome').text();
-            var prezzoUnitario = parseFloat($(this).find('prezzoUnitario').text());
-            var quantitaProdotto = parseInt($(this).find('quantita').text(), 10);
-            var immagineProdotto = $(this).find('immagine').text();
-
-            // Creo l'oggetto in cui inserisco tutti i dati
-            var nuovoElemento = {
-                id: idProdotto,
-                nome: nomeProdotto,
-                prezzo: prezzoUnitario,
-                quantita: quantitaProdotto,
-                immagine: immagineProdotto
-            };
-
-            carrello.push(nuovoElemento);
-
-        });
-
-        mostraCarrello(carrello);
-        aggiornaTotali();
-
-    }).fail(function() {
+    $.get('api/carrello', aggiornaPagina, 'xml').fail(function(xhr) {
         $('#oggettiCarello').html(
-            '<tr><td colspan="6" style="text-align:center;">Errore nel caricamento del carrello.</td></tr>'
+            '<tr><td colspan="6" style="text-align:center;">' + esc(testoErrore(xhr)) + '</td></tr>'
         );
+        $('#buttonProcedi').prop('disabled', true);
     });
 
+    // Il backend risponde sempre con il carrello aggiornato: lo rileggo e ridisegno la tabella
+    function aggiornaPagina(xml) {
+        carrello = estraiElementi(xml);
+        mostraCarrello(carrello);
+        aggiornaTotali();
+        $('#buttonProcedi').prop('disabled', carrello.length === 0);
+    }
+
+    // Invia una modifica al backend. Se fallisce, rimette a video i valori precedenti
+    function inviaModifica(metodo, id, dati) {
+        $('#tabellaCarrello').find('button, input').prop('disabled', true);   // evita doppi clic
+        $.ajax({ url: 'api/carrello/elementi/' + id, method: metodo, data: dati, dataType: 'xml' })
+            .done(aggiornaPagina)
+            .fail(function(xhr) {
+                mostraErrore(xhr);
+                mostraCarrello(carrello);
+            });
+    }
 
     // pulsante +
     $(document).on('click', '.btn-piu', function() {
@@ -77,21 +69,22 @@ $(document).ready(function() {
             return;
         }
 
-        // Simula backend ajax
-        alert('Rimozione del prodotto: ' + elemento.nome + ' (id: ' + elemento.id + ')');
-
-        // Rimozione solo lato client utile a ricalcolo del prezzo
-        carrello = carrello.filter(function(e) {
-            return String(e.id) !== String(id);
-        });
-
-        mostraCarrello(carrello);
-        aggiornaTotali();
+        inviaModifica('DELETE', elemento.id);
     });
 
     // button PROCEDI
     $('#buttonProcedi').on('click', function() {
-        alert('Predispozione ad ajax verso backend.');
+        var pulsante = $(this).prop('disabled', true);
+        $.ajax({ url: 'api/ordini', method: 'POST', dataType: 'xml' })
+            .done(function(xml) {
+                window.location.href = 'conferma.html?ordine=' + $(xml).find('ordine').attr('id');
+            })
+            .fail(function(xhr) {
+                mostraErrore(xhr);
+                pulsante.prop('disabled', false);
+                // I prezzi potrebbero essere cambiati: ricarico il carrello
+                $.get('api/carrello', aggiornaPagina, 'xml');
+            });
     });
 
     // Cerca un elemento nell'array del carrello tramite id
@@ -101,15 +94,9 @@ $(document).ready(function() {
         });
     }
 
-    // Aggiorna la quantità di un elemento (alert + ricalcolo lato client)
+    // Aggiorna la quantità di un elemento nel database
     function modificaQuantita(elemento, nuovaQuantita) {
-
-        // Simulazione backend, previsto ajax
-        alert('Quantità di "' + elemento.nome + '" (id: ' + elemento.id + ') aggiornata a ' + nuovaQuantita);
-
-        elemento.quantita = nuovaQuantita;
-        mostraCarrello(carrello);
-        aggiornaTotali();
+        inviaModifica('PUT', elemento.id, { quantita: nuovaQuantita });
     }
 
 });
@@ -141,21 +128,21 @@ function mostraCarrello(listaElementi) {
             var totaleParziale = elemento.prezzo * elemento.quantita;
 
             var riga = `
-                <tr data-id="${elemento.id}">
+                <tr data-id="${esc(elemento.id)}">
 
                     <td>
-                        <img src="${elemento.immagine}"
-                             alt="${elemento.nome}"
+                        <img src="${esc(elemento.immagine)}"
+                             alt="${esc(elemento.nome)}"
                              class="img-carrello">
                     </td>
 
-                    <td>${elemento.nome}</td>
+                    <td>${esc(elemento.nome)}</td>
 
                     <td>€ ${elemento.prezzo.toFixed(2)}</td>
 
                     <td>
                         <button class="btn-meno">−</button>
-                        <input type="number" class="input-quantita" min="1" value="${elemento.quantita}">
+                        <input type="number" class="input-quantita" min="1" max="99" value="${elemento.quantita}">
                         <button class="btn-piu">+</button>
                     </td>
 

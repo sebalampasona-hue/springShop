@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- Il cookie di sessione non viene inviato da altri siti: protegge le POST dell'admin (CSRF) -->
+    <CookieProcessor sameSiteCookies="strict"/>
+</Context>
