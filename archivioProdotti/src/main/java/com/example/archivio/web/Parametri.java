@@ -11,6 +11,7 @@ final class Parametri {
         try {
             return Integer.valueOf(testo);
         } catch (NumberFormatException e) {
+            // Lo gestisce chi chiama: di solito risponde "non trovato" o "richiesta non valida"
             return null;
         }
     }

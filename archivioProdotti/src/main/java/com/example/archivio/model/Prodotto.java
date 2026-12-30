@@ -10,10 +10,12 @@ public class Prodotto {
     private String descrizione;
     private BigDecimal prezzo;       // BigDecimal: double sbaglia gli arrotondamenti sui soldi
     private String marca;
+    // percorso nel front-end, per esempio images/tablet.jpg
     private String immagine;
     private boolean disponibile;
     private Categoria categoria;
 
+    // Getter e setter. Le JSP usano i getter: ${prodotto.nome} chiama getNome()
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
 

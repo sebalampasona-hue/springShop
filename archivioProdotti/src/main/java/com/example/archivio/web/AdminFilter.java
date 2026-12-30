@@ -18,12 +18,14 @@ public class AdminFilter extends HttpFilter {
     protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
             throws IOException, ServletException {
         HttpSession sessione = req.getSession(false);     // false = non crearla se non esiste
+        // loggedIn lo imposta LoginServlet. Se manca, getAttribute restituisce null e il confronto da' false
         boolean loggedIn = sessione != null && Boolean.TRUE.equals(sessione.getAttribute("loggedIn"));
 
         if (loggedIn) {
             resp.setHeader("Cache-Control", "no-store");  // dopo il logout "Indietro" non mostra la pagina
             chain.doFilter(req, resp);
         } else {
+            // Non collegato: va alla pagina di login e la servlet richiesta non viene eseguita
             resp.sendRedirect(req.getContextPath() + "/login");
         }
     }

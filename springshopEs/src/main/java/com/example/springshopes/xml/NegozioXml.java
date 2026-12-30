@@ -85,6 +85,7 @@ public final class NegozioXml {
         w.writeAttribute("id", String.valueOf(o.getId()));
         w.writeAttribute("data", o.getCreatoIl().truncatedTo(ChronoUnit.SECONDS).toString());
         w.writeAttribute("totale", o.getTotale().toPlainString());
+        w.writeAttribute("stato", o.getStato().name());
     }
 
     private static void datiComuni(XMLStreamWriter w, int idProdotto, String nome, BigDecimal prezzo,

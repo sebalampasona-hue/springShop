@@ -6,8 +6,11 @@
     <display-name>Archivio Prodotti</display-name>
 
     <!-- Servlet e filtri sono registrati con @WebServlet e @WebFilter -->
+    <!-- Legge i form in UTF-8, altrimenti le lettere accentate si rovinano -->
     <request-character-encoding>UTF-8</request-character-encoding>
 
+    <!-- Sessione: scade dopo 30 minuti di inattivita'. http-only: JavaScript non puo' leggere il cookie.
+             COOKIE: l'id di sessione non compare mai nell'indirizzo -->
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>
@@ -16,15 +19,18 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
+    <!-- Pagina aperta quando si visita /archivioProdotti/ -->
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 
     <error-page>
+        <!-- Indirizzo inesistente -->
         <error-code>404</error-code>
         <location>/WEB-INF/views/errore.jsp</location>
     </error-page>
     <error-page>
+        <!-- Errore non gestito nel codice: l'utente vede una pagina semplice, non i dettagli tecnici -->
         <error-code>500</error-code>
         <location>/WEB-INF/views/errore.jsp</location>
     </error-page>

@@ -40,9 +40,7 @@
         <select id="categoriaProdotto">
             <option value="">---Seleziona una categoria---</option>
             <option value="all">Tutte le categorie</option>
-            <option value="elettronica">Elettronica</option>
-            <option value="abbigliamento">Abbigliamento</option>
-            <option value="libri">Libri</option>
+            <!-- le altre categorie arrivano dal database dell'archivio: vedi caricaCategorie() in prodotti.js -->
         </select>
     </div>
 
@@ -69,6 +67,13 @@
     <p id="messaggioIniziale">Seleziona una categoria per visualizzare i prodotti.</p>
 </main>
 
+<!-- Compare solo dopo aver caricato una categoria: vedi mostraTutti() in prodotti.js -->
+<!-- FUNZIONE PREDISPOSTA, NON ATTIVA: per attivarla basta togliere il commento a questo blocco
+<div class="mostra-tutti">
+    <button id="mostraTutti" class="buttonCheckout" hidden>Mostra tutti i prodotti</button>
+</div>
+-->
+
 <!-- modale per i dettagli del prodotto. Struttura: due contenitori annidati .
 Nascosta di default tramite CSS e popolata dinamicamente da jQuery -->
 <div id="modaleDettaglioProdotto" class="modale">
@@ -83,7 +88,7 @@ Nascosta di default tramite CSS e popolata dinamicamente da jQuery -->
     </div>
 </div>
 
-<!-- 5. Collegamento al file JavaScript esterno (Punto 5.3) -->
+<!-- Collegamento al file JavaScript esterno  -->
 <script src="js/comune.js"></script>
 <script src="js/prodotti.js"></script>
 </body>

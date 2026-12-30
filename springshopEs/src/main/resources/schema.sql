@@ -28,6 +28,11 @@ CREATE TABLE IF NOT EXISTS ordine (
     totale    NUMERIC(14,2) NOT NULL
 );
 
+-- Stato dell'ordine. ALTER e non CREATE: aggiunge la colonna anche a una tabella che esiste gia',
+-- e DEFAULT la riempie negli ordini vecchi
+ALTER TABLE ordine ADD COLUMN IF NOT EXISTS stato VARCHAR(20) NOT NULL DEFAULT 'CONFERMATO'
+    CHECK (stato IN ('CONFERMATO', 'ANNULLATO'));
+
 -- Copia dei dati del prodotto al momento dell'acquisto: se poi il prodotto cambia
 -- prezzo o viene cancellato, l'ordine resta com'era
 CREATE TABLE IF NOT EXISTS riga_ordine (

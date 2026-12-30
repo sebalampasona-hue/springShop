@@ -37,4 +37,10 @@ public class OrdineController {
     public String dettaglio(@PathVariable int id) {
         return NegozioXml.ordine(service.dettaglio(id));
     }
+
+    /** Annulla l'ordine e lo restituisce aggiornato. POST e non DELETE: l'ordine resta nel database. */
+    @PostMapping("/{id}/annulla")
+    public String annulla(@PathVariable int id) {
+        return NegozioXml.ordine(service.annulla(id));
+    }
 }

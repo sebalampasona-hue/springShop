@@ -20,7 +20,9 @@ public class CorsFilter extends HttpFilter {
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
             throws IOException, ServletException {
+        // L'origine autorizzata si legge da config.properties
         resp.setHeader("Access-Control-Allow-Origin", Configurazione.leggi("cors.origine"));
+        // Fa proseguire la richiesta verso la servlet: senza questa riga si fermerebbe qui
         chain.doFilter(req, resp);
     }
 }

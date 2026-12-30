@@ -22,6 +22,15 @@
             <xs:attribute name="id" type="xs:integer" use="required"/>
             <xs:attribute name="data" type="xs:dateTime" use="required"/>
             <xs:attribute name="totale" type="xs:decimal" use="required"/>
+            <!-- Lo stato può essere solo uno di questi due valori -->
+            <xs:attribute name="stato" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="CONFERMATO"/>
+                        <xs:enumeration value="ANNULLATO"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
         </xs:complexType>
     </xs:element>
 

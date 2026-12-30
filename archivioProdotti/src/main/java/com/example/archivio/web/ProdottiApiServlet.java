@@ -15,6 +15,9 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
+import static com.example.archivio.web.RispostaXml.errore;
+import static com.example.archivio.web.RispostaXml.scrivi;
+
 /**
  * API pubblica in XML:
  *   GET /api/prodotti?categoria=libri&limite=4   prodotti a caso ("all" = tutte le categorie)
@@ -27,6 +30,7 @@ public class ProdottiApiServlet extends HttpServlet {
 
     private final ProdottoService service = new ProdottoService();
 
+    /** Sceglie fra elenco e dettaglio. Se il database non risponde: 503 con un messaggio in XML. */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {
@@ -34,7 +38,7 @@ public class ProdottiApiServlet extends HttpServlet {
             if (percorso == null || percorso.equals("/")) {
                 elenco(req, resp);
             } else {
-                dettaglio(percorso.substring(1), resp);
+                dettaglio(percorso.substring(1), req, resp);
             }
         } catch (DatabaseException e) {
             log("Database non raggiungibile o query fallita", e);
@@ -42,6 +46,7 @@ public class ProdottiApiServlet extends HttpServlet {
         }
     }
 
+    /** Controlla i parametri (limite: 400, categoria: 404) e restituisce prodotti a caso. */
     private void elenco(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String categoria = req.getParameter("categoria");
         if (categoria == null || categoria.isBlank()) {
@@ -62,10 +67,12 @@ public class ProdottiApiServlet extends HttpServlet {
             errore(resp, HttpServletResponse.SC_NOT_FOUND, "Categoria non trovata.");
             return;
         }
-        prodotti(resp, categoria, service.casuali(categoria, limite));
+        prodotti(req, resp, categoria, service.casuali(categoria, limite));
     }
 
-    private void dettaglio(String testoId, HttpServletResponse resp) throws ServletException, IOException {
+    /** Un solo prodotto. Lo usa springshopEs per avere nome e prezzo sicuri. */
+    private void dettaglio(String testoId, HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         Integer id = Parametri.intero(testoId);
         if (id == null) {
             errore(resp, HttpServletResponse.SC_BAD_REQUEST, "L'id del prodotto deve essere un numero.");
@@ -77,30 +84,22 @@ public class ProdottiApiServlet extends HttpServlet {
             return;
         }
         Prodotto p = prodotto.get();
-        prodotti(resp, p.getCategoria().getCodice(), List.of(p));
+        prodotti(req, resp, p.getCategoria().getCodice(), List.of(p));
     }
 
-    private void prodotti(HttpServletResponse resp, String categoria, List<Prodotto> lista)
+    /** Scrive la risposta positiva: codice 200 e lista dei prodotti in XML. */
+    private void prodotti(HttpServletRequest req, HttpServletResponse resp, String categoria, List<Prodotto> lista)
             throws ServletException, IOException {
         try {
-            scrivi(resp, HttpServletResponse.SC_OK, ProdottoXml.prodotti(categoria, lista));
+            scrivi(resp, HttpServletResponse.SC_OK, ProdottoXml.prodotti(categoria, lista, indirizzoBase(req)));
         } catch (XMLStreamException e) {
             throw new ServletException(e);
         }
     }
 
-    private void errore(HttpServletResponse resp, int stato, String messaggio) throws ServletException, IOException {
-        try {
-            scrivi(resp, stato, ProdottoXml.errore(messaggio));
-        } catch (XMLStreamException e) {
-            throw new ServletException(e);
-        }
-    }
-
-    private void scrivi(HttpServletResponse resp, int stato, String xml) throws IOException {
-        resp.setStatus(stato);
-        resp.setContentType("application/xml;charset=UTF-8");
-        resp.setHeader("Cache-Control", "no-store");      // i prodotti cambiano a ogni richiesta
-        resp.getWriter().write(xml);
+    /** Indirizzo di questa applicazione, per esempio http://localhost:8081/archivioProdotti */
+    private String indirizzoBase(HttpServletRequest req) {
+        String url = req.getRequestURL().toString();
+        return url.substring(0, url.length() - req.getRequestURI().length()) + req.getContextPath();
     }
 }

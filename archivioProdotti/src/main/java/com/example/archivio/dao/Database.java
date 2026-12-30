@@ -9,6 +9,7 @@ import java.sql.SQLException;
 /** Apre le connessioni verso PostgreSQL. Chi le apre deve chiuderle (try-with-resources). */
 final class Database {
 
+    // Blocco static: eseguito una volta sola, al primo uso della classe
     static {
         try {
             // In Tomcat il driver contenuto nel .war va caricato esplicitamente
@@ -21,6 +22,7 @@ final class Database {
     private Database() {
     }
 
+    /** Apre una connessione nuova con le credenziali di config.properties. */
     static Connection apri() throws SQLException {
         return DriverManager.getConnection(
                 Configurazione.leggi("db.url"),

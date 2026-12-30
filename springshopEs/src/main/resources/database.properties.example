@@ -1,4 +1,0 @@
-# Modello: copialo in database.properties e inserisci la password.
-spring.datasource.url=jdbc:postgresql://localhost:5433/springshop_ordini
-spring.datasource.username=ordini_user
-spring.datasource.password=CAMBIAMI

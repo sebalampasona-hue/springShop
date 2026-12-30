@@ -12,13 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import static org.springframework.http.MediaType.*;
+
 /** Ogni operazione restituisce il carrello aggiornato in XML. */
 @RestController
-@RequestMapping(path = "/api/carrello", produces = MediaType.APPLICATION_XML_VALUE + ";charset=UTF-8")
+@RequestMapping(path = "/api/carrello", produces = APPLICATION_XML_VALUE + ";charset=UTF-8")
 public class CarrelloController {
 
     private final CarrelloService service;
-
     public CarrelloController(CarrelloService service) {
         this.service = service;
     }

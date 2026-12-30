@@ -5,6 +5,7 @@
     <groupId>com.example</groupId>
     <artifactId>archivioProdotti</artifactId>
     <version>1.0</version>
+    <!-- war: archivio da pubblicare in un server esterno (Tomcat) -->
     <packaging>war</packaging>
 
     <properties>
@@ -40,6 +41,7 @@
     </dependencies>
 
     <build>
+        <!-- Nome del file .war, e quindi dell'indirizzo: /archivioProdotti -->
         <finalName>archivioProdotti</finalName>
         <plugins>
             <plugin>

@@ -12,7 +12,6 @@ import java.util.List;
 public class CarrelloService {
 
     private static final int QUANTITA_MASSIMA = 99;
-
     private final ElementoCarrelloRepository elementi;
     private final UtenteService utenteService;
     private final ArchivioClient archivio;

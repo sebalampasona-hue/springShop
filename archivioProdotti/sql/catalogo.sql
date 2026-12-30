@@ -22,6 +22,14 @@ CREATE TABLE prodotto (
 
 CREATE INDEX idx_prodotto_categoria ON prodotto(categoria_id);
 
+-- Immagini caricate dall'amministratore. BYTEA = sequenza di byte, cioe' il contenuto del file.
+-- prodotto.immagine contiene "api/immagini/<id>" oppure il percorso di un'immagine del front-end
+CREATE TABLE IF NOT EXISTS immagine (
+    id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tipo VARCHAR(50) NOT NULL,
+    dati BYTEA       NOT NULL
+);
+
 INSERT INTO categoria (codice, nome) VALUES
     ('elettronica', 'Elettronica'),
     ('abbigliamento', 'Abbigliamento'),

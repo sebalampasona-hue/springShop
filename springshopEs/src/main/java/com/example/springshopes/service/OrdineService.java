@@ -4,6 +4,7 @@ import com.example.springshopes.model.ElementoCarrello;
 import com.example.springshopes.model.Ordine;
 import com.example.springshopes.model.ProdottoArchivio;
 import com.example.springshopes.model.RigaOrdine;
+import com.example.springshopes.model.StatoOrdine;
 import com.example.springshopes.model.Utente;
 import com.example.springshopes.repository.ElementoCarrelloRepository;
 import com.example.springshopes.repository.OrdineRepository;
@@ -77,5 +78,19 @@ public class OrdineService {
     public Ordine dettaglio(int id) {
         return ordini.trovaConRighe(id, utenteService.corrente().getId())
                 .orElseThrow(() -> new NonTrovatoException("Ordine non trovato."));
+    }
+
+    /**
+     * Annulla un ordine dell'utente corrente. dettaglio() controlla che esista e che sia suo.
+     * Nessun save(): dentro la transazione JPA si accorge del nuovo stato e fa l'UPDATE.
+     */
+    @Transactional
+    public Ordine annulla(int id) {
+        Ordine ordine = dettaglio(id);
+        if (ordine.getStato() == StatoOrdine.ANNULLATO) {
+            throw new OperazioneNonValidaException("L'ordine è già stato annullato.");
+        }
+        ordine.annulla();
+        return ordine;
     }
 }

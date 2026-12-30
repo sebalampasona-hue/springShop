@@ -1,7 +1,15 @@
+/*
+ carrello.js: fa funzionare carrello.html.
+ Giro di ogni operazione: clic -> richiesta al backend -> il database viene aggiornato ->
+ il backend risponde con il carrello aggiornato in XML -> aggiornaPagina ridisegna tutto.
+*/
 $(document).ready(function() {
 
+    // Prodotti nel carrello, letti dall'ultima risposta del backend
     var carrello = [];
 
+    /* All'apertura della pagina chiede il carrello a Spring Boot (GET api/carrello).
+    Se va male scrive l'errore nella tabella e disattiva "Procedi all'ordine" */
     $.get('api/carrello', aggiornaPagina, 'xml').fail(function(xhr) {
         $('#oggettiCarello').html(
             '<tr><td colspan="6" style="text-align:center;">' + esc(testoErrore(xhr)) + '</td></tr>'
@@ -18,6 +26,8 @@ $(document).ready(function() {
     }
 
     // Invia una modifica al backend. Se fallisce, rimette a video i valori precedenti
+    /* metodo: PUT cambia la quantita', DELETE rimuove. id: il prodotto. dati: la nuova quantita' (solo per PUT).
+    Esempio: PUT api/carrello/elementi/101 con quantita=3 */
     function inviaModifica(metodo, id, dati) {
         $('#tabellaCarrello').find('button, input').prop('disabled', true);   // evita doppi clic
         $.ajax({ url: 'api/carrello/elementi/' + id, method: metodo, data: dati, dataType: 'xml' })
@@ -29,6 +39,8 @@ $(document).ready(function() {
     }
 
     // pulsante +
+    /* Le righe della tabella sono create da mostraCarrello, quindi i clic usano la delega su document.
+    closest('tr').data('id') risale alla riga cliccata e ne legge l'id del prodotto */
     $(document).on('click', '.btn-piu', function() {
         var id = $(this).closest('tr').data('id');
         var elemento = trovaElemento(id);
@@ -39,6 +51,7 @@ $(document).ready(function() {
     $(document).on('click', '.btn-meno', function() {
         var id = $(this).closest('tr').data('id');
         var elemento = trovaElemento(id);
+        // Sotto 1 non si scende: per togliere il prodotto c'e' Rimuovi
         if (elemento.quantita > 1) {
             modificaQuantita(elemento, elemento.quantita - 1);
         }
@@ -48,6 +61,7 @@ $(document).ready(function() {
     $(document).on('change', '.input-quantita', function() {
         var id = $(this).closest('tr').data('id');
         var elemento = trovaElemento(id);
+        // Il valore del campo e' un testo: parseInt lo trasforma in numero intero
         var nuovaQuantita = parseInt($(this).val(), 10);
 
         // prevede che se utente mette 0 allora evita "bug"
@@ -69,11 +83,15 @@ $(document).ready(function() {
             return;
         }
 
+        // Conferma data: chiede al backend di cancellare il prodotto dal carrello
         inviaModifica('DELETE', elemento.id);
     });
 
     // button PROCEDI
+    /* Checkout: POST api/ordini crea l'ordine nel database e svuota il carrello.
+    Il backend risponde con l'ordine creato: il suo id finisce nell'indirizzo di conferma.html */
     $('#buttonProcedi').on('click', function() {
+        // Disattivato durante la richiesta, per non inviare due ordini
         var pulsante = $(this).prop('disabled', true);
         $.ajax({ url: 'api/ordini', method: 'POST', dataType: 'xml' })
             .done(function(xml) {
@@ -88,6 +106,7 @@ $(document).ready(function() {
     });
 
     // Cerca un elemento nell'array del carrello tramite id
+    // String() perche' data('id') restituisce un numero, mentre l'id letto dall'XML e' un testo
     function trovaElemento(id) {
         return carrello.find(function(e) {
             return String(e.id) === String(id);
@@ -95,6 +114,7 @@ $(document).ready(function() {
     }
 
     // Aggiorna la quantità di un elemento nel database
+    // La usano +, - e il campo numerico. Il controllo tra 1 e 99 lo fa il backend
     function modificaQuantita(elemento, nuovaQuantita) {
         inviaModifica('PUT', elemento.id, { quantita: nuovaQuantita });
     }
@@ -104,6 +124,7 @@ $(document).ready(function() {
 // Svuota il tbody e crea dinamicamente una riga per ogni elemento del carrello
 function mostraCarrello(listaElementi) {
 
+    // Toglie le righe precedenti, altrimenti le nuove si aggiungerebbero sotto
     $('#oggettiCarello').empty();
 
     if(listaElementi.length === 0)
@@ -127,6 +148,7 @@ function mostraCarrello(listaElementi) {
             // Totale parziale = prezzo unitario * quantita
             var totaleParziale = elemento.prezzo * elemento.quantita;
 
+            // data-id serve ai pulsanti per sapere di quale prodotto si tratta; esc() evita che i dati siano eseguiti come HTML
             var riga = `
                 <tr data-id="${esc(elemento.id)}">
 
@@ -162,12 +184,14 @@ function mostraCarrello(listaElementi) {
 }
 
 // Calcola il totale complessivo sommando i totali parziali.
+// Legge i totali parziali dalle righe della tabella. E' solo per la vista: il totale dell'ordine lo calcola il backend
 function aggiornaTotali() {
 
     var totale = 0;
 
     $('#oggettiCarello tr[data-id]').each(function() {
         var testo = $(this).find('.totale-parziale').text();
+        // "€ 25.00" -> toglie il simbolo e gli spazi -> 25
         totale += parseFloat(testo.replace('€', '').trim());
     });
 

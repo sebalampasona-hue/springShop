@@ -186,6 +186,12 @@ body {
     padding: 0 20px;
 }
 
+/* Pulsante "Mostra tutti i prodotti" sotto la griglia */
+.mostra-tutti {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
 /* Messaggio iniziale quando non ci sono prodotti */
 #messaggioIniziale {
     grid-column: 1 / -1; /* Occupa tutta la larghezza della griglia */
@@ -567,7 +573,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .ordine-dettagli { margin-top: 15px; }
 .ordine-prodotto { padding: 15px 0; border-top: 1px solid #eee; }
 .ordine-prodotto img { width: 80px; height: 80px; object-fit: contain; }
-.btn-ordine, .btn-riacquista {
+.btn-ordine, .btn-annulla, .btn-riacquista {
     padding: 10px 14px;
     border: none;
     border-radius: 5px;
@@ -575,3 +581,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     cursor: pointer;
 }
 .btn-ordine { background-color: black; color: white; }
+/* Annullamento: pulsante rosso, poi scritta "Annullato" */
+.btn-annulla { background-color: #c0392b; color: white; }
+.btn-annulla:hover { background-color: #a93226; }
+.btn-annulla:disabled { opacity: 0.5; cursor: default; }
+.stato-annullato { color: #a93226; font-weight: bold; }
+.ordine-testata { flex-wrap: wrap; }

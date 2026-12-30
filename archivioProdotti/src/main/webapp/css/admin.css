@@ -1,18 +1,123 @@
+/* admin.css: aspetto delle pagine di amministrazione.
+   I colori sono variabili: per cambiarne uno basta modificarlo qui */
+:root {
+    --testo: #22272e;
+    --testo-chiaro: #5f6b7a;
+    --bordo: #dce1e7;
+    --sfondo: #f3f5f7;
+    --blu: #1f6496;
+    --blu-scuro: #174d74;
+    --rosso: #b3392c;
+}
+
+/* box-sizing: larghezza e altezza comprendono anche bordo e spazio interno */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: 'Segoe UI', Tahoma, Verdana, sans-serif; background: whitesmoke; color: #333; }
-header { display: flex; justify-content: space-between; align-items: center; background: black; color: white; padding: 0.5rem 2rem; }
-.riquadro { max-width: 1100px; margin: 30px auto; padding: 25px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-x: auto; }
-.stretto { max-width: 520px; }
-h1 { font-size: 1.5rem; }
+body { margin: 0; font-family: 'Segoe UI', Tahoma, Verdana, sans-serif; line-height: 1.45; background: var(--sfondo); color: var(--testo); }
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0; font-size: 1.2rem; }
+a { color: var(--blu); }
+
+/* Barra nera in alto, con titolo a sinistra e pulsante Esci a destra */
+header { display: flex; justify-content: space-between; align-items: center; background: black; color: white; padding: 14px 32px; }
+header button { background: transparent; border-color: #6b7280; }
+header button:hover { background: #2b2f36; border-color: white; }
+
+/* Riquadro bianco che contiene la pagina; .stretto e' la versione per login e form */
+.riquadro { max-width: 1100px; margin: 32px auto; padding: 28px; background: white; border: 1px solid var(--bordo); border-radius: 10px; }
+.stretto { max-width: 560px; }
+
+/* Pagina dell'elenco: colonna dei filtri a sinistra, tabella a destra */
+.pagina { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1640px; margin: 28px auto; padding: 0 32px; }
+.pagina .riquadro { max-width: none; margin: 0; }
+/* sticky: scorrendo un elenco lungo i filtri restano visibili */
+.pagina aside { position: sticky; top: 24px; }
+
+/* Titolo dell'elenco con il numero di prodotti, e pulsante Nuovo prodotto a destra */
+.testata { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.testata p { margin: 2px 0 0; color: var(--testo-chiaro); }
+
+/* Campi dei form */
+label { display: block; margin: 18px 0 6px; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #b9c2cc; border-radius: 6px; background: white; color: inherit; font: inherit; }
+input:hover, select:hover, textarea:hover { border-color: #8491a0; }
+input::placeholder { color: #6f7b89; }
+.spunta { display: flex; align-items: center; gap: 8px; }
+.spunta input { width: 18px; height: 18px; }
+/* Contorno visibile per chi usa la tastiera */
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #a9cbe4; outline-offset: 1px; border-color: var(--blu); }
+
+/* Pulsanti; .pulsante da' lo stesso aspetto ai link */
+button, .pulsante { display: inline-block; padding: 10px 18px; border: 1px solid transparent; border-radius: 6px; background: var(--blu); color: white; font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+button:hover, .pulsante:hover { background: var(--blu-scuro); }
+/* .secondario: azioni meno importanti. .pericolo: il rosso di Elimina */
+.secondario { background: white; border-color: #b9c2cc; color: var(--testo); }
+.secondario:hover { background: var(--sfondo); }
+.pericolo { background: white; border-color: #dba9a3; color: var(--rosso); }
+.pericolo:hover { background: var(--rosso); border-color: var(--rosso); color: white; }
+.stretto button { margin: 24px 14px 0 0; }
+
+/* Filtra e Azzera, affiancati e larghi uguali */
+.filtri-azioni { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.filtri-azioni > * { text-align: center; }
+
+/* Tabella dei prodotti: se manca spazio scorre in orizzontale dentro il riquadro */
+.tabella { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
-th { background: black; color: white; text-align: left; }
-th, td { padding: 10px; border-bottom: 1px solid #eee; }
-.azioni { display: flex; gap: 8px; }
-label { display: block; margin: 14px 0 5px; font-weight: bold; }
-input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font: inherit; }
-.spunta input { width: auto; }
-button, .pulsante { display: inline-block; padding: 8px 14px; border: none; border-radius: 5px; background: #2471a3; color: white; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
-.stretto button { margin: 18px 10px 0 0; }
-.pericolo { background: #c0392b; }
-.messaggio { padding: 10px; background: #e8f6ef; border-radius: 5px; }
-.errore { padding: 10px; background: #fdecea; color: #a93226; border-radius: 5px; }
+th { padding: 10px 12px; border-bottom: 2px solid var(--testo); color: var(--testo-chiaro); font-size: 0.9rem; text-align: left; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--bordo); }
+tbody tr:hover { background: #f7f9fb; }
+.prezzo { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nome { font-weight: 600; }
+.miniatura { display: block; width: 44px; height: 44px; object-fit: contain; }
+.vuoto { padding: 48px 12px; text-align: center; color: var(--testo-chiaro); }
+.azioni { text-align: right; white-space: nowrap; }
+.azioni form { display: inline-block; margin-left: 6px; }
+.azioni button, .azioni .pulsante { padding: 6px 12px; }
+
+/* Etichetta della disponibilita': verde oppure grigia */
+.stato { display: inline-block; padding: 3px 10px; border-radius: 6px; background: #e8ebef; color: #4a5563; font-size: 0.9rem; white-space: nowrap; }
+.stato.si { background: #e0f2e7; color: #1c6b3c; }
+
+/* Form del prodotto: immagine a sinistra, dati a destra, pulsanti in fondo */
+.scheda { max-width: 1040px; }
+.indietro { margin: 0 0 10px; }
+.indietro a { text-decoration: none; }
+.indietro a:hover { text-decoration: underline; }
+.scheda h2 { margin-bottom: 20px; font-size: 1.5rem; }
+.scheda-form { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 36px; }
+.campi { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; align-content: start; }
+.campi label { margin-top: 0; }
+.campi .intero { grid-column: 1 / -1; }
+.campi textarea { display: block; resize: vertical; }
+/* Allinea la casella Disponibile al campo del prezzo che ha accanto */
+.campi .riga-spunta { margin: 30px 0 0; padding: 11px 12px; border: 1px solid #b9c2cc; border-radius: 6px; cursor: pointer; }
+.scheda-azioni { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--bordo); }
+
+/* Riquadro quadrato con l'anteprima; senza immagine mostra una scritta */
+.foto { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 16px; border: 1px solid var(--bordo); border-radius: 8px; background: white; }
+.anteprima { max-width: 100%; max-height: 100%; object-fit: contain; }
+.anteprima[hidden] { display: none; }
+.anteprima:not([hidden]) + .senza-foto { display: none; }
+.senza-foto { color: var(--testo-chiaro); }
+.aiuto { margin: 6px 0 0; color: var(--testo-chiaro); font-size: 0.9rem; }
+input[type=file] { padding: 8px; }
+input[type=file]::file-selector-button { margin-right: 10px; padding: 6px 12px; border: 1px solid #b9c2cc; border-radius: 5px; background: var(--sfondo); color: var(--testo); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Avvisi: verde per le conferme, rosso per gli errori */
+.messaggio, .errore { margin: 0 0 18px; padding: 12px 14px; border-radius: 6px; }
+.messaggio { background: #e0f2e7; color: #1c6b3c; }
+.errore { background: #fbe9e7; color: #9a2c20; }
+.stretto .errore { margin: 14px 0 0; }
+
+/* Schermi stretti: i filtri tornano sopra l'elenco */
+@media (max-width: 1050px) {
+    .pagina { grid-template-columns: 1fr; padding: 0 16px; }
+    .pagina aside { position: static; }
+    header { padding: 14px 16px; }
+}
+@media (max-width: 760px) {
+    .scheda-form, .campi { grid-template-columns: minmax(0, 1fr); }
+    .campi { margin-top: 24px; }
+    .foto { max-width: 220px; }
+    .campi .riga-spunta { margin-top: 0; }
+}

@@ -2,6 +2,8 @@ package com.example.springshopes.model;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,6 +32,10 @@ public class Ordine {
     private LocalDateTime creatoIl;
     private BigDecimal totale = BigDecimal.ZERO;
 
+    // STRING: nel database si salva il nome (ANNULLATO) e non la posizione nell'enum
+    @Enumerated(EnumType.STRING)
+    private StatoOrdine stato = StatoOrdine.CONFERMATO;
+
     // cascade: salvando l'ordine si salvano anche le sue righe
     @OneToMany(mappedBy = "ordine", cascade = CascadeType.ALL)
     @OrderBy("id")
@@ -50,8 +56,14 @@ public class Ordine {
         totale = totale.add(riga.getPrezzoUnitario().multiply(BigDecimal.valueOf(riga.getQuantita())));
     }
 
+    /** L'ordine non viene cancellato: cambia stato e resta nello storico. */
+    public void annulla() {
+        stato = StatoOrdine.ANNULLATO;
+    }
+
     public Integer getId() { return id; }
     public LocalDateTime getCreatoIl() { return creatoIl; }
     public BigDecimal getTotale() { return totale; }
+    public StatoOrdine getStato() { return stato; }
     public List<RigaOrdine> getRighe() { return righe; }
 }
